@@ -41,7 +41,7 @@ class SynapseStatusStack(Stack):
 
         function = _lambda.Function(
             self, "StatusUpdaterFunction",
-            runtime=_lambda.Runtime.NODEJS_22_X,
+            runtime=_lambda.Runtime.NODEJS_26_X,
             handler="statuspage_updater.handler",
             code=_lambda.Code.from_asset(str(Path(__file__).parent.parent / "lambda")),
             environment={
