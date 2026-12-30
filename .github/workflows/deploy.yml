@@ -8,7 +8,13 @@ on:
 concurrency: ci-${{ github.ref }}
     
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     environment: prod
     permissions:
@@ -26,7 +32,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Setup AWS CDK
         run: npm install -g aws-cdk
